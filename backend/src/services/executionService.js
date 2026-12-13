@@ -13,11 +13,13 @@ async function verifySessionParticipant(user, session) {
   if (user.role === 'platform_admin') return;
   if (user.role === 'school_management') {
     const school = await School.findOne({ managedBy: user._id });
-    if (school && session.schoolId.toString() === school._id.toString()) return;
+    const sessionSchoolId = (session.schoolId?._id || session.schoolId)?.toString();
+    if (school && sessionSchoolId === school._id.toString()) return;
   }
   if (user.role === 'college_management') {
     const inst = await Institution.findOne({ managedBy: user._id });
-    if (inst && session.institutionId.toString() === inst._id.toString()) return;
+    const sessionInstId = (session.institutionId?._id || session.institutionId)?.toString();
+    if (inst && sessionInstId === inst._id.toString()) return;
   }
   throw new AppError('Not authorised for this session', 403, 'FORBIDDEN');
 }

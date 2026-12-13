@@ -27,16 +27,22 @@ test.describe('SB (SchoolBridge) - 5 Complete Website Test Cases', () => {
     await page.goto(`${FRONTEND_URL}/login`);
     await page.getByText('School (Demo 1)').click();
     await page.getByRole('button', { name: 'Sign In' }).click();
+    await expect(page).toHaveURL(/\/school\/dashboard/);
 
     await page.goto(`${FRONTEND_URL}/requests?new=true`);
-    await page.locator('input').first().fill(title);
-    await page.locator('textarea').first().fill('AI awareness workshop for Class 10 students.');
-    await page.getByRole('button', { name: 'Submit' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await dialog.locator('input').first().fill(title);
+    await dialog.locator('textarea').first().fill('AI awareness workshop for Class 10 students.');
+    await dialog.getByRole('button', { name: 'Submit' }).click();
     await expect(page.getByText(title)).toBeVisible();
 
     await page.getByTestId('logout-btn').click();
+    await expect(page).toHaveURL(/\/login/);
     await page.getByText('College (Demo 1)').click();
     await page.getByRole('button', { name: 'Sign In' }).click();
+    await expect(page).toHaveURL(/\/college\/dashboard/);
+
     await page.goto(`${FRONTEND_URL}/requests`);
     await expect(page.getByText(title)).toBeVisible();
   });
@@ -45,6 +51,7 @@ test.describe('SB (SchoolBridge) - 5 Complete Website Test Cases', () => {
     await page.goto(`${FRONTEND_URL}/login`);
     await page.getByText('School (Demo 2)').click();
     await page.getByRole('button', { name: 'Sign In' }).click();
+    await expect(page).toHaveURL(/\/school\/dashboard/);
 
     await page.goto(`${FRONTEND_URL}/proposals`);
     await page.getByRole('button', { name: /Open Workspace/i }).first().click();
@@ -54,10 +61,10 @@ test.describe('SB (SchoolBridge) - 5 Complete Website Test Cases', () => {
 
   test('TC-4: Session execution, attendance, completion report and feedback', async ({ page }) => {
     await page.goto(`${FRONTEND_URL}/login`);
-    await page.getByText('School (Demo 4)').click().catch(() => {});
     await page.getByLabel(/Official Email Address/i).fill('school4@schoolbridge.demo');
     await page.getByLabel(/Password/i).fill('Demo@Password123');
     await page.getByRole('button', { name: 'Sign In' }).click();
+    await expect(page).toHaveURL(/\/school\/dashboard/);
 
     await page.goto(`${FRONTEND_URL}/sessions`);
     await page.getByRole('button', { name: /Manage Session & Execution/i }).first().click();
@@ -73,6 +80,7 @@ test.describe('SB (SchoolBridge) - 5 Complete Website Test Cases', () => {
     await expect(page.getByText(/Registered Schools/i)).toBeVisible();
 
     await page.getByTestId('logout-btn').click();
+    await expect(page).toHaveURL(/\/login/);
     await page.getByText('Platform Admin (Demo)').click();
     await page.getByRole('button', { name: 'Sign In' }).click();
     await expect(page).toHaveURL(/\/admin\/dashboard/);
