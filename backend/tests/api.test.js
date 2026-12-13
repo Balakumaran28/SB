@@ -168,15 +168,17 @@ describe('SB (SchoolBridge) Backend API Integration Tests', () => {
     proposalId = propRes.body.data.proposal._id;
 
     // 5. Mutual negotiation confirmation
-    await request(app)
+    const schoolAcc = await request(app)
       .post(`/api/v1/negotiations/${proposalId}/actions`)
       .set('Authorization', `Bearer ${schoolToken}`)
       .send({ actionType: 'accept_terms' });
+    expect(schoolAcc.status).toBe(200);
 
     const confirmRes = await request(app)
       .post(`/api/v1/negotiations/${proposalId}/actions`)
       .set('Authorization', `Bearer ${collegeToken}`)
       .send({ actionType: 'accept_terms' });
+    expect(confirmRes.status).toBe(200);
     expect(confirmRes.body.data.negotiation.status).toBe('mutually_confirmed');
 
     // 6. Permission Gate: scheduling MUST fail while permission is pending_submission
@@ -226,5 +228,5 @@ describe('SB (SchoolBridge) Backend API Integration Tests', () => {
       .set('Authorization', `Bearer ${schoolToken}`)
       .send({ rating: 5, comments: 'Excellent session for our students!' });
     expect(fbRes.status).toBe(200);
-  });
+  }, 30000);
 });

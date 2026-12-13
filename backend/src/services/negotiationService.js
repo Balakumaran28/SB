@@ -13,14 +13,16 @@ async function checkNegotiationAccess(user, negotiation) {
   }
   if (user.role === 'school_management') {
     const school = await School.findOne({ managedBy: user._id });
-    if (!school || negotiation.schoolId.toString() !== school._id.toString()) {
+    const negSchoolId = (negotiation.schoolId?._id || negotiation.schoolId)?.toString();
+    if (!school || negSchoolId !== school._id.toString()) {
       throw new AppError('Access denied to this negotiation', 403, 'FORBIDDEN');
     }
     return { canWrite: true };
   }
   if (user.role === 'college_management') {
     const inst = await Institution.findOne({ managedBy: user._id });
-    if (!inst || negotiation.institutionId.toString() !== inst._id.toString()) {
+    const negInstId = (negotiation.institutionId?._id || negotiation.institutionId)?.toString();
+    if (!inst || negInstId !== inst._id.toString()) {
       throw new AppError('Access denied to this negotiation', 403, 'FORBIDDEN');
     }
     return { canWrite: true };

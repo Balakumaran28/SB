@@ -102,6 +102,9 @@ const programmeOfferingSchema = new mongoose.Schema(
 
 programmeOfferingSchema.index({ status: 1, category: 1, serviceLocation: 1 });
 programmeOfferingSchema.index({ institutionId: 1 });
-programmeOfferingSchema.index({ title: 'text', description: 'text', category: 'text' });
+programmeOfferingSchema.index(
+  { title: 'text', description: 'text', category: 'text' },
+  { language_override: 'textSearchLang' }
+);
 
 export const ProgrammeOffering = mongoose.model('ProgrammeOffering', programmeOfferingSchema);

@@ -18,6 +18,13 @@ import { Notification } from '../models/Notification.js';
 import { AuditLog } from '../models/AuditLog.js';
 
 export async function seedDatabase() {
+  try {
+    await ProgrammeOffering.collection.dropIndexes();
+  } catch {
+    // Collection may not exist yet
+  }
+  await ProgrammeOffering.syncIndexes();
+
   await Promise.all([
     User.deleteMany({}),
     School.deleteMany({}),
